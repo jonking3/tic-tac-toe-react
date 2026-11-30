@@ -1,0 +1,14 @@
+# node
+node_modules/
+
+# vite output
+dist/
+
+# switching to vscode
+.vscode/
+
+# original html design / old artifacts
+archive/
+
+# when I switch to MacOS
+.DS_Store

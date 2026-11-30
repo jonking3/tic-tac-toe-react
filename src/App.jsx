@@ -1,0 +1,121 @@
+import { useState } from 'react'
+import './App.css'
+import Board from './Board.jsx'
+import {checkGameFinished, getBotMove} from './gameLogic.js'
+import PlayerCards from './PlayerCards.jsx'
+
+//constants/enums
+const GameState = {
+  NEWGAME: 'New Game Setup',
+  PLAYING: 'Playing',
+  GAMEOVER: 'Game Over'
+};
+const PlayerType = {
+  HUMAN: 'human',
+  RANDOM: 'computer-random',
+  STRATEGIC: 'computer-strategic'
+};
+
+//initial state
+const INITIAL_STRIDE = 3;
+const INITIAL_STATE = {
+  gameState: GameState.PLAYING,
+  numPlayers: 2,
+  players: [
+    { type: PlayerType.HUMAN, glyph: "X" },
+    { type: PlayerType.HUMAN, glyph:"O" },
+    { type: PlayerType.HUMAN, glyph: "△" }],
+  board: new Array(INITIAL_STRIDE*INITIAL_STRIDE).fill(null),
+  stride: INITIAL_STRIDE,
+  currPlayerId: 0,
+}
+
+function App() {
+  const [gameState, setGameState] = useState(INITIAL_STATE.gameState);
+  const [numPlayers, setNumPlayers] = useState(INITIAL_STATE.numPlayers);
+  const [players, setPlayers] = useState(INITIAL_STATE.players);
+  const [stride, setStride] = useState(INITIAL_STATE.stride);
+  const [board, setBoard] = useState(INITIAL_STATE.board);
+  const [currPlayerId, setCurrPlayerId] = useState(INITIAL_STATE.currPlayerId);
+  const [startingPlayerId, setStartingPlayerId] = useState(0);
+  const [lastGameWinnerId, setLastGameWinnerId] = useState(null);
+  
+  console.log(`App(): stride = ${stride}, board.length = ${board.length}`);
+  
+  function newGame(){
+    const result = checkGameFinished(board, stride, numPlayers);
+    setBoard(new Array(stride*stride).fill(null));
+    console.log(`newGame(): stride = ${stride}, board.length = ${board.length}`);
+    const lastPlayer = (result.result === 'win') ? result.winner : startingPlayerId;
+    const nextPlayer = (lastPlayer+1)%numPlayers;
+    setStartingPlayerId(nextPlayer);
+    setCurrPlayerId(nextPlayer);      //when not playing, switching player is safe
+    setGameState(GameState.PLAYING);  //must be last (once it switches to playing, all the state variables are live)
+  }
+  
+  function doBotMove(){
+    const pid = currPlayerId;
+    const player = players[pid]
+    console.log("hi");
+    if (gameState !== GameState.PLAYING) {return;}
+    if (player.type === PlayerType.HUMAN) {return;}
+
+    const idx = getBotMove(board, numPlayers, pid, player.type === PlayerType.RANDOM);
+    console.log(`Player ID ${pid} Type ${player.type} Glyph ${player.glyph} chose to move in square idx ${idx}`);
+    doMove(pid, idx);
+  }
+  
+  function doMove(playerId, boardIdx){
+    const next = board.map((val,i)=>i===boardIdx?playerId:val);
+    setBoard(next);
+    const result = checkGameFinished(next, stride, numPlayers);
+    //{result: 'win' || 'tie' || 'playing', winner, lines}
+    if(result.result === 'win' || result.result === 'tie') {
+      setLastGameWinnerId(result.winner);
+      //TODO - update stats
+      //TODO - update winning squares?
+      
+      setGameState(GameState.GAMEOVER);
+    } else  {
+      setCurrPlayerId((playerId+1)%numPlayers);
+    }
+  }
+  
+  function handleSquareClick(i) {
+    const pid = currPlayerId;
+    
+    if (gameState !== GameState.PLAYING) return;
+    if (players[pid]?.type !== PlayerType.HUMAN) {doBotMove(); return;} //{return;}
+    if (board[i] !== null) return;
+    
+    doMove(pid, i);
+  }
+  
+  const activePlayers = players.slice(0,numPlayers);
+  const extraInfo = (gameState === GameState.PLAYING) ? `${players[currPlayerId].glyph}'s turn` : (lastGameWinnerId == null) ? 'TIE' : `${players[lastGameWinnerId].glyph} WINS!`;
+  const title = `Tic Tac Toe - ${gameState} - ${extraInfo}`;
+  
+  return (
+    activePlayers && activePlayers.length> 0 &&
+    <>
+      <div id="container">
+        <div id = "header">{title}</div>
+        <div className="gap"></div>
+        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} />
+        <div className="gap"></div>
+        <PlayerCards players={activePlayers} turnId={currPlayerId} />
+        <div className="gap"></div>
+        <div id="actions-bar">
+        {(gameState === GameState.GAMEOVER) && 
+          <button onClick={newGame}>New Game</button>
+        }
+        {(gameState === GameState.PLAYING && players[currPlayerId].type !== PlayerType.HUMAN) &&
+          <button onClick={doBotMove}>Computer GO</button>}
+        </div>
+      </div>
+    </>
+  )
+ 
+}
+
+export default App
