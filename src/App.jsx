@@ -39,6 +39,7 @@ function App() {
   const [currPlayerId, setCurrPlayerId] = useState(INITIAL_STATE.currPlayerId);
   const [startingPlayerId, setStartingPlayerId] = useState(0);
   const [lastGameWinnerId, setLastGameWinnerId] = useState(null);
+  const [winningSquares, setWinningSquares] = useState([]);
   
   console.log(`App(): stride = ${stride}, board.length = ${board.length}`);
   
@@ -50,6 +51,7 @@ function App() {
     const nextPlayer = (lastPlayer+1)%numPlayers;
     setStartingPlayerId(nextPlayer);
     setCurrPlayerId(nextPlayer);      //when not playing, switching player is safe
+    setWinningSquares([]);
     setGameState(GameState.PLAYING);  //must be last (once it switches to playing, all the state variables are live)
   }
   
@@ -68,10 +70,13 @@ function App() {
   function doMove(playerId, boardIdx){
     const next = board.map((val,i)=>i===boardIdx?playerId:val);
     setBoard(next);
-    const result = checkGameFinished(next, stride, numPlayers);
+    const result = checkGameFinished(next, stride, numPlayers);   //ONE PLACE TO CHECK GAME FINISHED
     //{result: 'win' || 'tie' || 'playing', winner, lines}
     if(result.result === 'win' || result.result === 'tie') {
       setLastGameWinnerId(result.winner);
+      const tempWinningSquares = result.lines.flat();
+      console.log(`winning squares: ${tempWinningSquares}`);
+      setWinningSquares(tempWinningSquares);
       //TODO - update stats
       //TODO - update winning squares?
       
@@ -101,7 +106,7 @@ function App() {
       <div id="container">
         <div id = "header">{title}</div>
         <div className="gap"></div>
-        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} />
+        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} winningSquares={winningSquares}/>
         <div className="gap"></div>
         <PlayerCards players={activePlayers} turnId={currPlayerId} />
         <div className="gap"></div>

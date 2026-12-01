@@ -64,6 +64,10 @@ html, body, #root {
   cursor: pointer;
 }
 
+.highlight{ 
+  background-color: #e8d860;
+}
+
 #footer {
   display: grid;
   width: 100%;
