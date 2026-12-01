@@ -13,6 +13,7 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   - in an infinite board, where you need 3 to connect, first move has 4 directions to win x 3 winning lines in each direction. second player can never play to win and can't even block enough so should always lose. 3 players can block each other forever
 
 ## TODOS
+* disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
 * merge new game/game over states 
 * merge setup and GAME_OVER (only need one state for that)
 * make title block (top) and action block (bottom) look nice

@@ -106,7 +106,7 @@ function App() {
       <div id="container">
         <div id = "header">{title}</div>
         <div className="gap"></div>
-        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} winningSquares={winningSquares}/>
+        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} winningSquares={winningSquares} gameOver={gameState !== GameState.PLAYING}/>
         <div className="gap"></div>
         <PlayerCards players={activePlayers} turnId={currPlayerId} />
         <div className="gap"></div>

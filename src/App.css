@@ -59,7 +59,7 @@ html, body, #root {
   line-height: 1; /* Matches font-size (50% of the square) without extra vertical padding */
 }
 
-.square:not(.player-0, .player-1, .player-2):hover{ 
+.square:not(.gameover, .player-0, .player-1, .player-2):hover{ 
   background-color: #494544;
   cursor: pointer;
 }

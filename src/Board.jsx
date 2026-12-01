@@ -1,5 +1,5 @@
 import Square from './Square.jsx'
-export default function Board({players, board, onSquareClick, winningSquares=[]){
+export default function Board({players, board, onSquareClick, winningSquares=[], gameOver=false}){
   return <div id = "board">
         {
           board.map((playerId, idx)=>
@@ -11,6 +11,7 @@ export default function Board({players, board, onSquareClick, winningSquares=[])
                 playerId={isValidPlayer ? playerId : null}
                 onClick={isValidPlayer ? null : () => onSquareClick(idx)}
                 highlight={winningSquares != null && winningSquares.includes(idx)}
+                gameOver={gameOver}
               />);
             }
           )
