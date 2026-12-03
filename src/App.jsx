@@ -30,6 +30,10 @@ const INITIAL_STATE = {
   currPlayerId: 0,
 }
 
+function TextLine({text, flex=1}){
+  return (<div className="text-line" style={{flex}}><span>{text}</span></div>); 
+}
+
 function App() {
   const [gameState, setGameState] = useState(INITIAL_STATE.gameState);
   const [numPlayers, setNumPlayers] = useState(INITIAL_STATE.numPlayers);
@@ -104,7 +108,12 @@ function App() {
     activePlayers && activePlayers.length> 0 &&
     <>
       <div id="container">
-        <div id = "header">{title}</div>
+        <div id = "header">
+          <TextLine flex={3} text="Tic Tac Toe"/>
+          <TextLine flex={0.5} text="by J.King"/>
+          <TextLine flex={1} text={gameState}/>
+          <TextLine flex={1} text={extraInfo}/>
+        </div>
         <div className="gap"></div>
         <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} winningSquares={winningSquares} gameOver={gameState !== GameState.PLAYING}/>
         <div className="gap"></div>

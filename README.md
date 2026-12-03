@@ -12,8 +12,7 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   -
   - in an infinite board, where you need 3 to connect, first move has 4 directions to win x 3 winning lines in each direction. second player can never play to win and can't even block enough so should always lose. 3 players can block each other forever
 
-## TODOS
-* disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
+## TODOS (first is ~next priority)
 * merge new game/game over states 
 * merge setup and GAME_OVER (only need one state for that)
 * make title block (top) and action block (bottom) look nice
@@ -27,8 +26,9 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
     - change player type (if bot, > shows the ~bot go~ button OR auto go once we decide to do that) // this could also push a new game for simplicity / standardization of user experience
 * strategic mode - win > block (prevent win in 1) > win in 2 > block (prevent win in 2). More exhaustive, especially to generalize to 3 players. Much easier for 2.
 * (future project idea) sometime to make a state transition matrix that we can render and visualize the tree of possibilities clustered by winning/losing/tie at optimal play, further divided by number of ways to win for the active player.
+* finish relative sizing so that EVERYTHING resizes relative to each other.
 
-## DONE
+## DONE (first is oldest)
 * make it render basic player cards, starting with certain parameters
   - mode=playing, 2 players, human human
 * add button to make computer go (conditional render if current player is computer)
@@ -37,7 +37,8 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   - if a player wins, the starting player is the one after the winner (the loser in a 2 player game). If player A wins, player B goes first next time
   - if it is a tie, the starting player progresses. So if game 1 is a tie and A went first in game 1, B goes first in game 2.
 * highlight winning squares at game over
-
+* research relative sizing better - with the goal to move towards completely relative sizing
+* disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
 
 ## Commands (from package.json):
 ```
@@ -47,3 +48,16 @@ npm run build     # production bundle -> dist/
 npm run preview   # serve the built dist/ locally to check it
 npm run lint      # oxlint
 ```
+
+## Notes / TO EXPLORE
+
+*  Layout is (approaching) complete relative / fluid sizing
+  - screen with specific aspect ratio spec'ed out in `#container` with, everything below it (trying to be) in `cqmin`/`fr`/etc.
+  - if this gets too much text, this might be a poor choice. also may be non-ideal compared to standard patterns of design
+  - '1fr' was my original sizing which becomes 'minmax(auto, 1fr)', but that has a minimum size. I'm currently using 'minmax(0, _fr)' to keep it relative but worth considering later.
+  - textLine font sizes are manually set with weights
+  - small text might need a minimum size. ex: author line is really small
+  - modern design probably would consider a drawer / menu that slides out or is on a separate page for the settings.
+* Difficult Edges
+  - I am actively learning CSS Layout. It does not feel intuitive. TODO more learning
+  - React paradigm of prop drilling goes a little bit against some of my intuition of passing objects/pointers/references around. I am used to tracking state and state transitions in robotics. Even my UIs had tiered state machines. This is probably better for abstraction and isolation of state from the UI. TODO more architecture experimentations

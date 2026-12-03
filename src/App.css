@@ -1,3 +1,61 @@
+/*
+   My guide for relative styling for now
+
+    ┌───────────────────────────┐
+    │   Block vs Flex vs Grid   │
+    └───────────────────────────┘
+
+┌──────────────┬──────────────────────────────────────────┐
+│   Context    │       min-width: auto resolves to        │
+├──────────────┼──────────────────────────────────────────┤
+│ block layout │ 0 — content just overflows               │
+├──────────────┼──────────────────────────────────────────┤
+│ flex item    │ min-content — the automatic minimum size │ << flex relative (needs new chart) uses flex: _ and min-height: 0 if you want true relative
+├──────────────┼──────────────────────────────────────────┤
+│ grid item    │ min-content                              │
+└──────────────┴──────────────────────────────────────────┘
+
+
+    ┌───────────────────────────────────────┐
+    │  Grid Sizing (what it really means)   │
+    └───────────────────────────────────────┘
+
+┌────────────────┬──────────────────────┬─────────────┬────────────────┐
+│   Raw Value    │      Grid uses       │     min     │      max       │
+├────────────────┼──────────────────────┼─────────────┼────────────────┤
+│ 100px          │ minmax(100px, 100px) │ fixed       │ fixed          │
+├────────────────┼──────────────────────┼─────────────┼────────────────┤
+│ auto           │ minmax(auto, auto)   │ min-content │ max-content    │
+├────────────────┼──────────────────────┼─────────────┼────────────────┤
+│ 3fr            │ minmax(auto, 3fr)    │ min-content │ flexible share │
+├────────────────┼──────────────────────┼─────────────┼────────────────┤
+│ minmax(0, 3fr) │ as written           │ 0           │ flexible share │ << Note*
+└────────────────┴──────────────────────┴─────────────┴────────────────┘
+    *Note: if we want the page to actually be relative size we need this BUT we need to ensure each container is also divided with ... (a grid or flex? with relative component and font sizing?)
+
+    ┌───────────────────┐
+    │  Relative Units   │
+    └───────────────────┘
+
+┌────────────────┬──────────────────────────────────────────────────────────────────────────────────┐
+│      Unit      │                                   Relative to                                    │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ px             │ nothing — fixed                                                                  │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ fr             │ leftover space in that one grid container, after gaps and fixed tracks           │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ % (in a track) │ that grid container's size on that axis                                          │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ vmin           │ the viewport — min(width, height)                                                │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ cqmin          │ the nearest container-query container — min(inline, block). Needs container-type │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ em             │ the element's own font-size                                                      │
+├────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+│ rem            │ the root (html) font-size                                                        │
+└────────────────┴──────────────────────────────────────────────────────────────────────────────────┘
+*/
+
 .player-0 {
   color: #1D6FB8;
 }
@@ -26,13 +84,32 @@ html, body, #root {
 
 #container {
   display: grid;
-  grid-template-rows: 3fr 0.1fr 10fr 0.1fr 2fr 0.1fr 1fr;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 0.1fr) minmax(0, 10fr) minmax(0, 0.1fr) minmax(0, 2fr) minmax(0, 0.1fr) minmax(0, 1fr);
   width: min(100vw, calc(100vh / 1.63));
   height: min(100vh, calc(100vw * 1.63));
   container-type: size;
 }
 
+.text-line {                /* relatively sizable text-lines that flex vertically based on the relative ratio of flex to all the others in their parent. may struggle with really long text */
+  display: flex;
+  flex: 1;                  /*default, overridden in code */
+  min-height: 0;            /* aways relative, no content sizing*/
+  justify-content: center;  /* horizontal */
+  align-items: center;      /* vertical */
+  container-type: size;     /* so the span can be 70% the height */
+}
+
+.text-line  span {
+  font-size: 70cqh;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 #header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* horizontal */
+  justify-content: center;   /* vertical I think */
   background-color: #ffaaaa;
 }
 
