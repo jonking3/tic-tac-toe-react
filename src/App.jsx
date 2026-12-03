@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import Board from './Board.jsx'
 import {checkGameFinished, getBotMove} from './gameLogic.js'
@@ -17,6 +17,8 @@ const PlayerType = {
 };
 
 //initial state
+const STRIDE_MIN = 3;
+const STRIDE_MAX = 10;
 const INITIAL_STRIDE = 3;
 const INITIAL_STATE = {
   gameState: GameState.PLAYING,
@@ -47,14 +49,27 @@ function App() {
   
   console.log(`App(): stride = ${stride}, board.length = ${board.length}`);
   
+  useEffect(() => {    
+    const cleanStride = Math.min(Math.max(stride, STRIDE_MIN), STRIDE_MAX);
+    root.style.setProperty('--squares-per-side', cleanStride);
+    if (stride !== cleanStride){
+      console.log(`useEffect when start and when stride set: stride = ${stride}, stride changed to ${cleanStride}, board.length = ${board.length}`);
+      setStride(cleanStride);
+    } else {
+      console.log(`useEffect when start and when stride set: stride = ${stride}, board.length = ${board.length}`);    
+    }
+  }, [stride]);
+  
   function newGame(){
     const result = checkGameFinished(board, stride, numPlayers);
     setBoard(new Array(stride*stride).fill(null));
     console.log(`newGame(): stride = ${stride}, board.length = ${board.length}`);
+    
+    //set next player for next game (both currPlayerId and currPlayerId)
     const lastPlayer = (result.result === 'win') ? result.winner : startingPlayerId;
-    const nextPlayer = (lastPlayer+1)%numPlayers;
-    setStartingPlayerId(nextPlayer);
-    setCurrPlayerId(nextPlayer);      //when not playing, switching player is safe
+    const nextPlayerId = (lastPlayer+1)%numPlayers;
+    setStartingPlayerId(nextPlayerId);
+    setCurrPlayerId(nextPlayerId);      //when not playing, switching player is safe
     setWinningSquares([]);
     setGameState(GameState.PLAYING);  //must be last (once it switches to playing, all the state variables are live)
   }
@@ -82,11 +97,15 @@ function App() {
       console.log(`winning squares: ${tempWinningSquares}`);
       setWinningSquares(tempWinningSquares);
       //TODO - update stats
-      //TODO - update winning squares?
       
       setGameState(GameState.GAMEOVER);
     } else  {
-      setCurrPlayerId((playerId+1)%numPlayers);
+      //set next player for next move
+      const nextPlayerId = (playerId+1)%numPlayers
+      setCurrPlayerId(nextPlayerId);
+      if (players[nextPlayerId].type !== PlayerType.HUMAN) {
+        doBotMove(board, nextPlayerId); 
+      }
     }
   }
   

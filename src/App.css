@@ -56,6 +56,10 @@
 └────────────────┴──────────────────────────────────────────────────────────────────────────────────┘
 */
 
+:root {
+  --squares-per-side: 0;   /* default value is set, and the state is managed in App.jsx. Then it is pushed to this variable so the board can render with dynamic grid sizing. Note: we could set the default in here, but all the other defaults are managed in App.jsx. Also, we would need to read the property and right now it is a one way relationship. The app manages the size and this just renders it. */
+}
+
 .player-0 {
   color: #1D6FB8;
 }

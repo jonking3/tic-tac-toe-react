@@ -13,9 +13,14 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   - in an infinite board, where you need 3 to connect, first move has 4 directions to win x 3 winning lines in each direction. second player can never play to win and can't even block enough so should always lose. 3 players can block each other forever
 
 ## TODOS (first is ~next priority)
+* set css variable from stride/--squares-per-side.
+* render from --squares-per-side
+* rename stride -> squaresPerSide (JS side; CSS already uses --squares-per-side)
 * merge new game/game over states 
 * merge setup and GAME_OVER (only need one state for that)
-* make title block (top) and action block (bottom) look nice
+* make action block (bottom) look nice.
+* use TextLine in PlayerCards
+* stats variables - define, update, render
 * css-variable for the columns/rows so we can change the board size
 * make computer go next automatically. Potentially on variable change (player pointer - contract would be state completely updated before change pointer; while game state = playing. ensure state set to gameover before moving player pointer also - should only change at the start of the next game.)
   - maybe make computer go next on delay/timer after state change (this may introduce complexity that requires locking, not sure how this works with react refreshes)
@@ -27,18 +32,21 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
 * strategic mode - win > block (prevent win in 1) > win in 2 > block (prevent win in 2). More exhaustive, especially to generalize to 3 players. Much easier for 2.
 * (future project idea) sometime to make a state transition matrix that we can render and visualize the tree of possibilities clustered by winning/losing/tie at optimal play, further divided by number of ways to win for the active player.
 * finish relative sizing so that EVERYTHING resizes relative to each other.
+* code a const/state WIN_LENGTH in case we want to change it eventually
 
-## DONE (first is oldest)
-* make it render basic player cards, starting with certain parameters
-  - mode=playing, 2 players, human human
-* add button to make computer go (conditional render if current player is computer)
-* add button to transition from ~ game_over state to playing
+## DONE (first is most recent)
+* build css variable for sizing
+* make title block (top)
+* disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
+* research relative sizing better - with the goal to move towards completely relative sizing
+* highlight winning squares at game over
 * after a game
   - if a player wins, the starting player is the one after the winner (the loser in a 2 player game). If player A wins, player B goes first next time
   - if it is a tie, the starting player progresses. So if game 1 is a tie and A went first in game 1, B goes first in game 2.
-* highlight winning squares at game over
-* research relative sizing better - with the goal to move towards completely relative sizing
-* disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
+* add button to transition from ~ game_over state to playing
+* add button to make computer go (conditional render if current player is computer)
+* make it render basic player cards, starting with certain parameters
+  - mode=playing, 2 players, human human
 
 ## Commands (from package.json):
 ```
