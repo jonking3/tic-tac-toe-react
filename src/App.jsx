@@ -19,10 +19,10 @@ const PlayerType = {
 //initial state
 const STRIDE_MIN = 3;
 const STRIDE_MAX = 10;
-const INITIAL_STRIDE = 3;
+const INITIAL_STRIDE = 4;
 const INITIAL_STATE = {
   gameState: GameState.PLAYING,
-  numPlayers: 2,
+  numPlayers: 3,
   players: [
     { type: PlayerType.HUMAN, glyph: "X" },
     { type: PlayerType.HUMAN, glyph:"O" },
@@ -129,8 +129,8 @@ function App() {
       <div id="container">
         <div id = "header">
           <TextLine flex={3} text="Tic Tac Toe"/>
-          <TextLine flex={0.5} text="by J.King"/>
-          <TextLine flex={1} text={gameState}/>
+          <TextLine flex={0.8} text="by J.King"/>
+          <TextLine flex={0.8} text={gameState}/>
           <TextLine flex={1} text={extraInfo}/>
         </div>
         <div className="gap"></div>

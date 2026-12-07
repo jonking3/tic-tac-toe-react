@@ -9,19 +9,24 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   - 2 player, 3x3 board = draw
   - 2 player, 4x4 board = first player win
   - 3 player, 4x4 board = draw
-  -
+  - ...
   - in an infinite board, where you need 3 to connect, first move has 4 directions to win x 3 winning lines in each direction. second player can never play to win and can't even block enough so should always lose. 3 players can block each other forever
 
 ## TODOS (first is ~next priority)
-* set css variable from stride/--squares-per-side.
-* render from --squares-per-side
-* rename stride -> squaresPerSide (JS side; CSS already uses --squares-per-side)
-* merge new game/game over states 
+* remove flicker in initial render - I looked into multiple ways to maybe do it
+  - (NO) ~module level in App.jsx and get called before the first render (feels wrong and easy to miss)
+  - (NO) in something called useLayoutEffect ([react doc for this](https://react.dev/reference/react/useLayoutEffect) recommends not doing this unless you really have to)
+  - (NO, LEGACY) in ComponentDidMount, if App were a class instead of a function (old style, so don't)
+  - (YES) as a direct style application when rendering board.
+* NOTE: --squares-per-side is a variable of 'root:' right now. probably move to board since that is what it is for
+* learn React Lifecycle actually
+* rename stride -> squaresPerSide (JS side; CSS already uses --squares-per-side) - MAYBE - might not be needed
+* squares (at least in 4x4 game get slightly taller when marked +7px? I also thought they were supposed to be squares!?) -- TODO, look at square css styling + my relative sizing charts in App.css
+* reorganize/reorder css in a logical order
 * merge setup and GAME_OVER (only need one state for that)
 * make action block (bottom) look nice.
 * use TextLine in PlayerCards
 * stats variables - define, update, render
-* css-variable for the columns/rows so we can change the board size
 * make computer go next automatically. Potentially on variable change (player pointer - contract would be state completely updated before change pointer; while game state = playing. ensure state set to gameover before moving player pointer also - should only change at the start of the next game.)
   - maybe make computer go next on delay/timer after state change (this may introduce complexity that requires locking, not sure how this works with react refreshes)
 * new game options and navigation to it or always show
@@ -35,7 +40,9 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
 * code a const/state WIN_LENGTH in case we want to change it eventually
 
 ## DONE (first is most recent)
-* build css variable for sizing
+* render from --squares-per-side
+* set css variable from stride/--squares-per-side
+* css-variable for the columns/rows so we can change the board size
 * make title block (top)
 * disable hover-state after game is over. maybe have a .gameover class that gets passed in instead of the empty variants when the square is null
 * research relative sizing better - with the goal to move towards completely relative sizing
