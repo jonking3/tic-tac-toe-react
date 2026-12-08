@@ -1,13 +1,36 @@
-export default function PlayerCards({players, turnId}) {
+import {PlayerType} from './Types.js'
+
+export default function PlayerCards({players, turnId, isEditable, onPlayerTypeChange}) {
+  //console.log(`playercards - checking PlayerType values: ${Object.values(PlayerType)}`);
   return (
     <div id="player-cards">
     {players.map(
-      (player, id) => {
-        const isMyTurn = (id===turnId ? ' my-turn' : '');
-        const classNames=`player-card player-${id}${isMyTurn}`;
-        return (<div className={classNames} key={id}>
+      (player, playerId) => {
+        const isMyTurn = (playerId===turnId ? ' my-turn' : '');
+        const classNames=`player-card player-${playerId}${isMyTurn}`;
+        return (
+          <div className={classNames} key={playerId}>
             <h1>{player.glyph}</h1>
-            <br/>{player.type}
+            {isEditable ?
+              (
+                <>
+                  <select 
+                    value={player.type}
+                    onChange={(e) => onPlayerTypeChange(playerId, e.target.value)}
+                  >
+                    {Object.values(PlayerType).map((val, i) => (
+                      <option key={i} value={val}>{val}</option>
+                    ))}
+                  </select>
+                </>
+              )
+            :
+              (
+                <>
+                  <br/>{player.type}
+                </>
+              )
+            }
           </div>);
       }
     )}

@@ -49,7 +49,7 @@ export function checkGameFinished(board, stride, numPlayers) {
       const lineIdx = [idx(r,c),idx(r,c+1),idx(r,c+2)];
       const linePID = [at(lineIdx[0]), at(lineIdx[1]), at(lineIdx[2])];
       const playerId = linePID[0];
-      console.log(`playerId:${playerId}, lineIdx:${lineIdx}, linePID:${linePID}`);
+      //console.log(`playerId:${playerId}, lineIdx:${lineIdx}, linePID:${linePID}`);
       if (isPlayer(playerId) && playerId === linePID[1] && playerId === linePID[2]) {
         logWinner(playerId, lineIdx, winningPlayerId);  //also logs error if multi winner
         winningPlayerId = playerId;
@@ -144,22 +144,22 @@ export function checkGameFinished(board, stride, numPlayers) {
 }
 
 function randomFromArr(arr){
-  console.log(`randomFromArr([${arr}])`);
-  console.log(`\t should pick from 0 to ${arr.length}`);
+  //console.log(`randomFromArr([${arr}])`);
+  //console.log(`\t should pick from 0 to ${arr.length}`);
   const rndIdx = Math.floor(Math.random() * arr.length);
-  console.log(`\t picked val ${arr[rndIdx]} (idx ${rndIdx} in the array presented)`);
+  //console.log(`\t picked val ${arr[rndIdx]} (idx ${rndIdx} in the array presented)`);
   return arr[rndIdx];
 }
 
 function getBotMoveRandom(board, numPlayers){
-  console.log(`getBotMoveRandom([${board}], ${numPlayers})`);
+  //console.log(`getBotMoveRandom([${board}], ${numPlayers})`);
   const validMoves = board.map((val, idx) => (isValidPlayerId(val, numPlayers, true) ? null : idx)).filter((idx)=>idx!==null);
-  console.log(`\t valid moves: ${validMoves}`);
+  //console.log(`\t valid moves: ${validMoves}`);
   return randomFromArr(validMoves);
 }
 
 function getBotMoveStrategic(board, numPlayers, playerIdToMove){
-  console.log(`getBotMoveStrategic([${board}], ${numPlayers}, ${playerIdToMove})`);
+  //console.log(`getBotMoveStrategic([${board}], ${numPlayers}, ${playerIdToMove})`);
   //TODO
   
   //more brute force
@@ -170,7 +170,7 @@ function getBotMoveStrategic(board, numPlayers, playerIdToMove){
 }
 
 export function getBotMove(board, numPlayers, playerIdToMove, moveRandom){
-  console.log(`getBotMove([${board}], ${numPlayers}, ${playerIdToMove}, ${moveRandom})`);
+  //console.log(`getBotMove([${board}], ${numPlayers}, ${playerIdToMove}, ${moveRandom})`);
   return moveRandom ? getBotMoveRandom(board, numPlayers) : getBotMoveStrategic(board, numPlayers, playerIdToMove);
 }
 

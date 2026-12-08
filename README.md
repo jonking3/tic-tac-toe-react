@@ -13,6 +13,11 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
   - in an infinite board, where you need 3 to connect, first move has 4 directions to win x 3 winning lines in each direction. second player can never play to win and can't even block enough so should always lose. 3 players can block each other forever
 
 ## TODOS (first is ~next priority)
+*TODO: AI usage section
+* code cleanup
+* simplification of win-checker (could be 4 calls with paramaters for search bounds and direction: -,|,/,\)
+* make computer go next automatically. they do for all the moves but not at the start of a new game Potentially on variable change (currentPlayerId or gamestate - then if PLAYING and currentPlayer a bot, do the move or a timer or something). Right now I only want players to change while not playing, but it could still be in the dependency array and I don't think it would hurt anything.
+  - maybe make computer go next on delay/timer/whatever JS or react has for this -- after state change (this may introduce complexity that requires locking, not sure how this works with react refreshes)
 * remove flicker in initial render - I looked into multiple ways to maybe do it
   - (NO) ~module level in App.jsx and get called before the first render (feels wrong and easy to miss)
   - (NO) in something called useLayoutEffect ([react doc for this](https://react.dev/reference/react/useLayoutEffect) recommends not doing this unless you really have to)
@@ -23,23 +28,23 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
 * rename stride -> squaresPerSide (JS side; CSS already uses --squares-per-side) - MAYBE - might not be needed
 * squares (at least in 4x4 game get slightly taller when marked +7px? I also thought they were supposed to be squares!?) -- TODO, look at square css styling + my relative sizing charts in App.css
 * reorganize/reorder css in a logical order
-* merge setup and GAME_OVER (only need one state for that)
 * make action block (bottom) look nice.
-* use TextLine in PlayerCards
+* use TextLine in PlayerCards?
 * stats variables - define, update, render
-* make computer go next automatically. Potentially on variable change (player pointer - contract would be state completely updated before change pointer; while game state = playing. ensure state set to gameover before moving player pointer also - should only change at the start of the next game.)
-  - maybe make computer go next on delay/timer after state change (this may introduce complexity that requires locking, not sure how this works with react refreshes)
 * new game options and navigation to it or always show
   - maybe make player options visible during a game too?
     - change number of players > new game
     - change board size > new game
-    - change player type (if bot, > shows the ~bot go~ button OR auto go once we decide to do that) // this could also push a new game for simplicity / standardization of user experience
 * strategic mode - win > block (prevent win in 1) > win in 2 > block (prevent win in 2). More exhaustive, especially to generalize to 3 players. Much easier for 2.
 * (future project idea) sometime to make a state transition matrix that we can render and visualize the tree of possibilities clustered by winning/losing/tie at optimal play, further divided by number of ways to win for the active player.
 * finish relative sizing so that EVERYTHING resizes relative to each other.
 * code a const/state WIN_LENGTH in case we want to change it eventually
 
 ## DONE (first is most recent)
+* make computer go next automatically
+* fixed the bot move cascade (bug: didn't pass in the new board)
+* new game - change player type (if bot, > shows the ~bot go~ button OR auto go once we decide to do that) // this could also push a new game for simplicity / standardization of user experience
+* merge setup and GAME_OVER (only need one state for that)
 * render from --squares-per-side
 * set css variable from stride/--squares-per-side
 * css-variable for the columns/rows so we can change the board size
