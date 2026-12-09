@@ -78,3 +78,11 @@ npm run lint      # oxlint
 * Difficult Edges
   - I am actively learning CSS Layout. It does not feel intuitive. TODO more learning
   - React paradigm of prop drilling goes a little bit against some of my intuition of passing objects/pointers/references around. I am used to tracking state and state transitions in robotics. Even my UIs had tiered state machines. This is probably better for abstraction and isolation of state from the UI. TODO more architecture experimentations
+  
+## AI usage
+All code here was written by me. I used Claude Code as a tutor and reviewer:
+
+* CSS layout concepts — grid track sizing, minmax, flex axes, registering and referencing containers, relative sizing/units
+* React concepts — props, deriving values in render, useEffect, dependency arrays
+* Reorienting my instincts — I come from robotics and tracked state in tiered state machines with MVC at the top, so one-way data flow and prop drilling were the hardest adjustment !!
+* Debugging — I ran the app and pasted errors in; Claude only ever read source and lint output (it used stricter linting than me) - I pushed it to discuss what I should think about as opposed to what to fix
