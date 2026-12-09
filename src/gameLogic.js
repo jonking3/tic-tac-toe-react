@@ -158,14 +158,31 @@ function getBotMoveRandom(board, numPlayers){
   return randomFromArr(validMoves);
 }
 
-function getBotMoveStrategic(board, numPlayers, playerIdToMove){
+function getBotMoveStrategic(board, numPlayers, _playerIdToMove){
   //console.log(`getBotMoveStrategic([${board}], ${numPlayers}, ${playerIdToMove})`);
   //TODO
+  //right now playerIdToMove is not implemented so named _playerIdToMove to reflect that (so linter doesn't warn. this changes when implemented
   
-  //more brute force
-  //2 in a row me -> win
-  //any 2 in a row them -> block, prioritize something
-  //1 in a row 
+  /* prioritiztion
+   * 2 in a row me -> pick win (if multiple places, prioritize multi-win position if exists, otherwise random)
+   * 2 in a row next_opponent -> block
+   * 3 opponents where next_opponent has no 2-lines, but next_next_opponent has 2 2-lines so both must be blocked -> block (prrioritizing the one with better development$$)
+   * when prioritizing or nothing to block
+      - maximizing number of (uncontested, own) 2-lines    //(WIN_LENGTH - 1) lines
+      - minimize number of next_opponent 2-lines (? maybe) //(WIN_LENGTH - 1) lines
+      - keep repeating this prioritization rule if multiple options for decreasing length from WIN_LENGTH - 1 to 1. maximizing 1-lines pushes you to not move in the corner for the first move or if all other considerations equal
+   */
+   
+   /* ALTERNATE method
+      brute force prioritization
+      look at all next moves
+        keep traversing the projections till we can determine
+        A) any winning line = take that
+        B) any losing line prune that
+        C) no winning or losing lines, use prioritization method. (or probability of winning given child options some formula to prioritize given ranking(winningChildren, losingChildren, tiedChildren, boardCount, boardMax) 
+        
+      IDEALLY console print or visually display the tree/web of all options remaining and the 
+   */
   return getBotMoveRandom(board, numPlayers);
 }
 

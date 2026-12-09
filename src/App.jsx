@@ -1,13 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState/*, useEffect*/ } from 'react' //TODO when automoving based on statevars instead of automatically/recursively on tail end. also remove button
 import './App.css'
 import Board from './Board.jsx'
 import PlayerCards from './PlayerCards.jsx'
 import {checkGameFinished, getBotMove} from './gameLogic.js'
 import {GameState, PlayerType} from './Types.js'
 
-//initial state
-const STRIDE_MIN = 3;
-const STRIDE_MAX = 10;
+//initial state - NOTE: right now testing auto-play if all bots so all players are bots. After fixed, TODO: default state probably player, player, bot
 const INITIAL_STRIDE = 4;
 const INITIAL_STATE = {
   gameState: GameState.IDLE,
@@ -25,30 +23,17 @@ function TextLine({text, flex=1}){
   return (<div className="text-line" style={{flex}}><span>{text}</span></div>); 
 }
 
+//TODO - set number of players
 function App() {
   const [gameState, setGameState] = useState(INITIAL_STATE.gameState);
-  const [numPlayers, setNumPlayers] = useState(INITIAL_STATE.numPlayers);
+  const [numPlayers/*, setNumPlayers*/] = useState(INITIAL_STATE.numPlayers);
   const [players, setPlayers] = useState(INITIAL_STATE.players);
-  const [stride, setStride] = useState(INITIAL_STATE.stride);
+  const [stride/*, setStride*/] = useState(INITIAL_STATE.stride);
   const [board, setBoard] = useState(INITIAL_STATE.board);
   const [currentPlayerId, setCurrentPlayerId] = useState(INITIAL_STATE.currentPlayerId);
   const [startingPlayerId, setStartingPlayerId] = useState(0);
   const [lastGameWinnerId, setLastGameWinnerId] = useState(null);
   const [winningSquares, setWinningSquares] = useState([]);
-  
-  console.log(`App(): stride = ${stride}, board.length = ${board.length}`);
-  
-  //update css-var when the stride changes
-  useEffect(() => {    
-    const cleanStride = Math.min(Math.max(stride, STRIDE_MIN), STRIDE_MAX);
-    root.style.setProperty('--squares-per-side', cleanStride);
-    if (stride !== cleanStride){
-      console.log(`useEffect when start and when stride set: stride = ${stride}, stride changed to ${cleanStride}, board.length = ${board.length}`);
-      setStride(cleanStride);
-    } else {
-      console.log(`useEffect when start and when stride set: stride = ${stride}, board.length = ${board.length}`);    
-    }
-  }, [stride]);
   
   function newGame(){
     const result = checkGameFinished(board, stride, numPlayers);
@@ -129,7 +114,6 @@ function App() {
   const extraInfo = (gameState === GameState.PLAYING) ?`${players[currentPlayerId].glyph}'s turn` : 
   (winningSquares == null || winningSquares.length === 0) ? 'READY TO PLAY' :
   (lastGameWinnerId == null) ? 'TIE' : `${players[lastGameWinnerId].glyph} WINS!`;
-  //const title = `Tic Tac Toe - ${gameState} - ${extraInfo}`;
   
   return (
     activePlayers && activePlayers.length> 0 &&
@@ -142,7 +126,7 @@ function App() {
           <TextLine flex={1} text={extraInfo}/>
         </div>
         <div className="gap"></div>
-        <Board players={activePlayers} board={board} onSquareClick={handleSquareClick} winningSquares={winningSquares} gameOver={gameState !== GameState.PLAYING}/>
+        <Board board={board} stride={stride} players={activePlayers} winningSquares={winningSquares} gameOver={gameState !== GameState.PLAYING} onSquareClick={handleSquareClick}/>
         <div className="gap"></div>
         <PlayerCards players={activePlayers} turnId={currentPlayerId} isEditable={gameState !== GameState.PLAYING} onPlayerTypeChange={handlePlayerTypeChange}/>
         <div className="gap"></div>

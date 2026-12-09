@@ -56,10 +56,6 @@
 └────────────────┴──────────────────────────────────────────────────────────────────────────────────┘
 */
 
-:root {
-  --squares-per-side: 0;   /* default value is set, and the state is managed in App.jsx. Then it is pushed to this variable so the board can render with dynamic grid sizing. Note: we could set the default in here, but all the other defaults are managed in App.jsx. Also, we would need to read the property and right now it is a one way relationship. The app manages the size and this just renders it. */
-}
-
 .player-0 {
   color: #1D6FB8;
 }
@@ -86,27 +82,29 @@ html, body, #root {
   align-items: center;      /* vertical */
 }
 
-#container {
-  display: grid;
-  grid-template-rows: minmax(0, 2fr) minmax(0, 0.1fr) minmax(0, 10fr) minmax(0, 0.1fr) minmax(0, 2fr) minmax(0, 0.1fr) minmax(0, 2fr);
-  width: min(100vw, calc(100vh / 1.63));
-  height: min(100vh, calc(100vw * 1.63));
-  container-type: size;
-}
-
+/* potenially reusable - text line - currently designed to be in a flex and only used in header */
 .text-line {                /* relatively sizable text-lines that flex vertically based on the relative ratio of flex to all the others in their parent. may struggle with really long text */
   display: flex;
   flex: 1;                  /*default, overridden in code */
   min-height: 0;            /* aways relative, no content sizing*/
   justify-content: center;  /* horizontal */
   align-items: center;      /* vertical */
-  container-type: size;     /* so the span can be 70% the height */
+  container-type: size;     /* REGISTERS THIS AS A CONTAINER SO ITS CHILDREN can reference it - so the span can be x% the height */
 }
 
 .text-line  span {
   font-size: 85cqh;
   line-height: 1;
   white-space: nowrap;
+}
+
+/* overall page layout - container (max with specific ratio defined using width and height) - which contains header, board, player-cards, and actions-bar + gaps*/
+#container {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 0.1fr) minmax(0, 10fr) minmax(0, 0.1fr) minmax(0, 2fr) minmax(0, 0.1fr) minmax(0, 2fr);
+  width: min(100vw, calc(100vh / 1.63));
+  height: min(100vh, calc(100vw * 1.63));
+  container-type: size; /* REGISTERS THIS AS A CONTAINER SO ITS CHILDREN can reference it - so the header, board, and  */
 }
 
 #header {
@@ -118,9 +116,10 @@ html, body, #root {
 }
 
 #board {
+  /* --squares-per-side is set inline when Board.jsx builds the component. App.jsx manages the value and default (as 'stride') and passes it into the <Board/>. If unset, you will just see one column containing all the 'squares' but they will be rectangles */
   display: grid;
-  grid-template-columns: repeat(var(--squares-per-side), 1fr);  /* Board is square-shaped, lock columns to --squares-per-side */
-  grid-template-rows: repeat(var(--squares-per-side), 1fr);     /* Board is square-shaped, lock rows    to --squares-per-side */
+  grid-template-columns: repeat(var(--squares-per-side), minmax(0, 1fr));  /* Board is square-shaped, lock columns to --squares-per-side */
+  grid-template-rows: repeat(var(--squares-per-side), minmax(0, 1fr));     /* Board is square-shaped, lock rows    to --squares-per-side */
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -137,7 +136,7 @@ html, body, #root {
   
   /* Relative sizing */
   font-size: 25cqmin;
-  line-height: 1; /* Matches font-size (50% of the square) without extra vertical padding */
+  line-height: 1; /* Matches font-size (x% of the square) without extra vertical padding */
 }
 
 .square:not(.gameover, .player-0, .player-1, .player-2):hover{ 
@@ -147,14 +146,6 @@ html, body, #root {
 
 .highlight{ 
   background-color: #e8d860;
-}
-
-#footer {
-  display: grid;
-  width: 100%;
-  /*grid-template-rows: 2fr;*/
-  gap: 1vmin;
-  background-color: #55ccaa;
 }
 
 #player-cards {

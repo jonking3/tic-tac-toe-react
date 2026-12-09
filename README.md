@@ -17,33 +17,30 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
 * code cleanup
 * simplification of win-checker (could be 4 calls with paramaters for search bounds and direction: -,|,/,\)
 * make computer go next automatically. they do for all the moves but not at the start of a new game Potentially on variable change (currentPlayerId or gamestate - then if PLAYING and currentPlayer a bot, do the move or a timer or something). Right now I only want players to change while not playing, but it could still be in the dependency array and I don't think it would hurt anything.
+  - Also then get rid of the bot-go button which is currently a fallback
   - maybe make computer go next on delay/timer/whatever JS or react has for this -- after state change (this may introduce complexity that requires locking, not sure how this works with react refreshes)
-* remove flicker in initial render - I looked into multiple ways to maybe do it
-  - (NO) ~module level in App.jsx and get called before the first render (feels wrong and easy to miss)
-  - (NO) in something called useLayoutEffect ([react doc for this](https://react.dev/reference/react/useLayoutEffect) recommends not doing this unless you really have to)
-  - (NO, LEGACY) in ComponentDidMount, if App were a class instead of a function (old style, so don't)
-  - (YES) as a direct style application when rendering board.
-* NOTE: --squares-per-side is a variable of 'root:' right now. probably move to board since that is what it is for
 * learn React Lifecycle actually
-* rename stride -> squaresPerSide (JS side; CSS already uses --squares-per-side) - MAYBE - might not be needed
-* squares (at least in 4x4 game get slightly taller when marked +7px? I also thought they were supposed to be squares!?) -- TODO, look at square css styling + my relative sizing charts in App.css
-* reorganize/reorder css in a logical order
 * make action block (bottom) look nice.
+   - new game button - better style or user design
+   - more new game options
+     - change number of players > new game
+     - change board size > new game
+   - design thoughts: maybe make player options visible during a game too?
 * use TextLine in PlayerCards?
 * stats variables - define, update, render
-* new game options and navigation to it or always show
-  - maybe make player options visible during a game too?
-    - change number of players > new game
-    - change board size > new game
+
 * strategic mode - win > block (prevent win in 1) > win in 2 > block (prevent win in 2). More exhaustive, especially to generalize to 3 players. Much easier for 2.
 * (future project idea) sometime to make a state transition matrix that we can render and visualize the tree of possibilities clustered by winning/losing/tie at optimal play, further divided by number of ways to win for the active player.
 * finish relative sizing so that EVERYTHING resizes relative to each other.
 * code a const/state WIN_LENGTH in case we want to change it eventually
+* reorganize/reorder/block-out css in a logical order
 
 ## DONE (first is most recent)
-* make computer go next automatically
+* Fixed square resizing bug by changing the board's rows and columns from `1fr` (shorthand for `minmax(auto, 1fr)`) to `minmax(0, 1fr)` so tracks use `0` instead of `auto` for the minimum size (`repeat(var(--squares-per-side), 1fr)` -> `repeat(var(--squares-per-side), minmax(0, 1fr))`).
+* moved --squares-per-side to board + as inline style. this removed the initial flicker
+* made computer go next automatically (scope: after human turn, still TODO on new game)
 * fixed the bot move cascade (bug: didn't pass in the new board)
-* new game - change player type (if bot, > shows the ~bot go~ button OR auto go once we decide to do that) // this could also push a new game for simplicity / standardization of user experience
+* on new game - allow change player type
 * merge setup and GAME_OVER (only need one state for that)
 * render from --squares-per-side
 * set css variable from stride/--squares-per-side
