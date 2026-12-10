@@ -28,12 +28,20 @@ Tic-tac-toe with variable board size and 2-3 players (human or computer). Built 
    - design thoughts: maybe make player options visible during a game too?
 * use TextLine in PlayerCards?
 * stats variables - define, update, render
-
 * strategic mode - win > block (prevent win in 1) > win in 2 > block (prevent win in 2). More exhaustive, especially to generalize to 3 players. Much easier for 2.
 * (future project idea) sometime to make a state transition matrix that we can render and visualize the tree of possibilities clustered by winning/losing/tie at optimal play, further divided by number of ways to win for the active player.
 * finish relative sizing so that EVERYTHING resizes relative to each other.
 * code a const/state WIN_LENGTH in case we want to change it eventually
 * reorganize/reorder/block-out css in a logical order
+
+## Open for the pairing interview
+TODOs that I'm now leaving unfinished on purpose. ~small to large. I'd be happy with any of them.
+
+* [react] auto-move when a new game starts on a bot — works during play, but the first move needs 1 extra click of a manual bot-go button. `useEffect` on current player + game state. I'd also like to put the move on a timer (new for me) so we can watch moves happen, and eventually a slider (new for me) for the delay.
+* [refactor] win-checker simplification — `checkGameFinished` is 4 very similar code blocks (loops that scan different directions) that could use one utility function with a direction vector: horizontal `(0,+1)`, vertical `(+1,0)`, diagonal-down-right `(+1,+1)`, `diagonal-up-right (-1,+1)`. (NOTE: also need the locations to loop through parameterized or write skip conditions if analyzing out of bounds indexes.) Collapsing them also allows win length to be a parameter instead of a hardcoded 3 in the algorithms.
+  - verification: (keeping winlength 3) 3x3 board has {3x1 vert + 3x1 horiz + 2x1x1 diag = 8 lines}; 4x4 board has {4x2 vert + 4x2 horiz + 2x2x2 diag = 24 lines}. We can generalize the test if we ever need more than that or winlength-4.
+* [ui] settings UI for board size and player count — ui components + react state. save the boardSize and players for the next game and apply at the start of new game.
+* [algorithms] `getBotMoveStrategic` — a stub in `gameLogic.js`that currently falls back to random; prioritization notes are in the comments. A win/block/else-random version is plausible (if we do the win-checker simplification refactor first), since both want the same line info. The full version (scoring, search, reinforcement-learned, etc) is a bigger conversation than a session.
 
 ## DONE (first is most recent)
 * Fixed square resizing bug by changing the board's rows and columns from `1fr` (shorthand for `minmax(auto, 1fr)`) to `minmax(0, 1fr)` so tracks use `0` instead of `auto` for the minimum size (`repeat(var(--squares-per-side), 1fr)` -> `repeat(var(--squares-per-side), minmax(0, 1fr))`).
